@@ -1,0 +1,57 @@
+{
+  "name": "yardstick-eval",
+  "version": "0.1.0",
+  "description": "Turn your own git history into an eval suite for coding agents. Measure resolve rate, tokens, time, and dollars on bugs you already shipped.",
+  "type": "module",
+  "bin": {
+    "yardstick": "./lib/cli.js",
+    "yardstick-eval": "./lib/cli.js"
+  },
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    }
+  },
+  "files": [
+    "lib",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "eval",
+    "benchmark",
+    "coding-agent",
+    "swe-bench",
+    "claude-code",
+    "codex",
+    "cursor",
+    "git"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LaplaceYoung/yardstick.git"
+  },
+  "homepage": "https://github.com/LaplaceYoung/yardstick",
+  "bugs": {
+    "url": "https://github.com/LaplaceYoung/yardstick/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "dev": "node --experimental-strip-types --import ./scripts/register.mjs src/cli.ts",
+    "test": "node --experimental-strip-types --import ./scripts/register.mjs --test tests/*.spec.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.0"
+  }
+}
